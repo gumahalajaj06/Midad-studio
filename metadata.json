@@ -1,0 +1,6 @@
+{
+  "name": "Midad Studio",
+  "description": "Midad Studio - Professional AI Video Editor, Color Grading Lab, Audio Studio, Motion Typography & Quran Video Studio for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

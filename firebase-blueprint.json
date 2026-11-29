@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Midad Studio creator profile and cloud quota metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Creator display name." },
+        "email": { "type": "string", "description": "Optional creator email." },
+        "photoUrl": { "type": "string", "description": "Optional creator avatar URL." },
+        "subscriptionTier": { "type": "string", "enum": ["FREE", "PRO", "AI"] },
+        "cloudProjectsCount": { "type": "integer", "description": "Count of cloud-synced projects." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "subscriptionTier", "cloudProjectsCount", "createdAt", "updatedAt"]
+    },
+    "CloudProject": {
+      "title": "CloudProject",
+      "description": "Cloud-synced Midad Studio video, photo, or Quran project snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "title": { "type": "string", "description": "Project title." },
+        "projectType": { "type": "string", "enum": ["VIDEO", "PHOTO", "QURAN", "REELS", "AUTO_EDIT"] },
+        "aspectRatio": { "type": "string", "description": "Canvas aspect ratio e.g. 9:16, 16:9, 1:1." },
+        "durationMs": { "type": "integer", "description": "Timeline duration in milliseconds." },
+        "timelineJson": { "type": "string", "description": "Serialized tracks, clips, effects, and color settings." },
+        "colorPresetName": { "type": "string", "description": "Optional applied Color Lab preset." },
+        "collaboratorUids": { "type": "array", "description": "Up to 10 collaborator UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "projectType", "aspectRatio", "durationMs", "timelineJson", "collaboratorUids", "createdAt", "updatedAt"]
+    },
+    "CloudExportRecord": {
+      "title": "CloudExportRecord",
+      "description": "Immutable log of completed MediaCodec exports and share codes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "projectTitle": { "type": "string", "description": "Exported project title." },
+        "resolution": { "type": "string", "description": "Output resolution e.g. 1080p, 4K." },
+        "fps": { "type": "integer", "description": "Frames per second." },
+        "codec": { "type": "string", "description": "Video codec e.g. H.264, H.265." },
+        "fileSizeBytes": { "type": "integer", "description": "Exported file size in bytes." },
+        "shareCode": { "type": "string", "description": "Optional deep-link share code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["userId", "projectTitle", "resolution", "fps", "codec", "fileSizeBytes", "createdAt"]
+    },
+    "SharedTemplate": {
+      "title": "SharedTemplate",
+      "description": "User-published or shared project template in Midad Studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Author Firebase Auth UID." },
+        "authorName": { "type": "string", "description": "Author display name." },
+        "title": { "type": "string", "description": "Template title." },
+        "category": { "type": "string", "description": "Template category." },
+        "description": { "type": "string", "description": "Template description." },
+        "aspectRatio": { "type": "string", "description": "Target aspect ratio." },
+        "templatePayloadJson": { "type": "string", "description": "Template structure JSON." },
+        "publicVisible": { "type": "boolean", "description": "True if discoverable by signed-in creators." },
+        "downloadsCount": { "type": "integer", "description": "Download counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["ownerId", "authorName", "title", "category", "description", "aspectRatio", "templatePayloadJson", "publicVisible", "downloadsCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private creator profile and subscription tier document."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CloudProject" },
+      "description": "User's cloud-backed studio projects."
+    },
+    "/users/{userId}/exports/{exportId}": {
+      "schema": { "$ref": "#/entities/CloudExportRecord" },
+      "description": "User's cloud-backed export history."
+    },
+    "/shared_templates/{templateId}": {
+      "schema": { "$ref": "#/entities/SharedTemplate" },
+      "description": "Shared and community templates published by creators."
+    }
+  }
+}

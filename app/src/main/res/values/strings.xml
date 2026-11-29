@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Midad Studio</string>
+    <string name="app_name_arabic">مِداد ستوديو</string>
+    <string name="app_tagline">اصنع رؤيتك... واترك الإبداع يتحدث</string>
+    <string name="developer_name_ar">جمعه العجاج</string>
+    <string name="developer_name_en">Gumah Alajaj</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_editor">المحرر</string>
+    <string name="nav_quran">القرآن</string>
+    <string name="nav_studios">المختبرات</string>
+    <string name="nav_projects">المشاريع</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="export_notification_channel">تصدير الفيديو</string>
+    <string name="quran_reminder_channel">تذكير آية اليوم</string>
+    <string name="error_no_storage">المساحة التخزينية غير كافية لإتمام التصدير.</string>
+</resources>
